@@ -195,8 +195,14 @@ export const MainMenuButton: React.FC<mainMenuButtonInterface> = ({
       backgroundColor: "transparent",
       color: isActive ? theme.accent_color : theme.text,
     },
-    "&:hover svg": {
+    // Like on hover, the icon gets the accent border when the button is
+    // focused with the keyboard (but not when it is clicked)
+    "&:hover svg, &:focus-visible svg": {
       borderColor: theme.accent_color,
+    },
+    // Use the browser's focus ring, which the transparent outline above hides
+    "&:focus-visible": {
+      outline: "revert",
     },
   });
 
