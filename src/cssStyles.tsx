@@ -98,7 +98,8 @@ export const TOP_BAR_HEIGHT = 48;
 
 /**
  * CSS for the buttons that act on the whole editor, like saving and publishing.
- * The accent variant is for the main action.
+ * The accent variant is for the main action, which is a colored button whose
+ * border shows up when it is hovered.
  * Disabled buttons use `aria-disabled` so that they can still show a tooltip.
  */
 export const actionButtonStyle = (theme: Theme, accent = false) => css({
@@ -107,11 +108,11 @@ export const actionButtonStyle = (theme: Theme, accent = false) => css({
   gap: "8px",
   padding: "6px 14px",
   borderRadius: "8px",
-  border: `1px solid ${accent ? theme.accent_color : "transparent"}`,
-  backgroundColor: accent ? theme.accent_bg : theme.background,
-  color: accent ? theme.accent_color : theme.text,
+  border: "1px solid transparent",
+  backgroundColor: accent ? theme.accent_button_bg : theme.background,
+  color: accent ? theme.accent_button_color : theme.text,
   "&:hover:not([aria-disabled='true'])": {
-    border: accent ? undefined : `${theme.dropdown_border}`,
+    border: accent ? `1px solid ${theme.accent_color}` : `${theme.dropdown_border}`,
   },
   "&[aria-disabled='true']": {
     opacity: 0.5,

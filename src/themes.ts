@@ -43,6 +43,8 @@ export interface Theme {
   button_color: string;
   accent_color: string;
   accent_bg: string;
+  accent_button_bg: string;
+  accent_button_color: string;
   indicator_color: string;
   icon_color: string;
   slider_thumb_color: string;
@@ -104,6 +106,8 @@ export const lightMode: Theme = {
   button_color: COLORS.neutral10,
   accent_color: COLORS.accent7,
   accent_bg: `color-mix(in srgb, ${COLORS.accent7} 15%, ${COLORS.neutral10})`,
+  accent_button_bg: "color-mix(in srgb, #3073B8 12%, #fff)",
+  accent_button_color: COLORS.accent7,
   indicator_color: COLORS.neutral60,
   icon_color: COLORS.neutral05,
   slider_thumb_color: COLORS.neutral70,
@@ -168,6 +172,9 @@ export const darkMode: Theme = {
   button_color: COLORS.neutral20,
   accent_color: COLORS.accent7,
   accent_bg: `color-mix(in srgb, ${COLORS.accent7} 15%, ${COLORS.neutral10})`,
+  // Dark charcoal, not the blue: the blue fill is a light-mode thing
+  accent_button_bg: COLORS.neutral30,
+  accent_button_color: COLORS.neutral90,
   indicator_color: COLORS.neutral60,
   icon_color: "rgba(255, 255, 255, 0.87)",
   slider_thumb_color: COLORS.neutral70,
@@ -231,6 +238,8 @@ export const highContrastDarkMode: Theme = {
   button_color: "#a6ffea",
   accent_color: COLORS.accent7,
   accent_bg: "#000",
+  accent_button_bg: "#000",
+  accent_button_color: "#a6ffea",
   indicator_color: "#a6ffea",
   icon_color: "#000",
   slider_thumb_color: "#fff",
@@ -292,6 +301,8 @@ export const highContrastLightMode: Theme = {
   button_color: "#000099",
   accent_color: COLORS.accent7,
   accent_bg: "snow",
+  accent_button_bg: "snow",
+  accent_button_color: "#000099",
   indicator_color: "#000099",
   icon_color: "#fff",
   slider_thumb_color: "#000",
